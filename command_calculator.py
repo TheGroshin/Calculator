@@ -1,34 +1,60 @@
 import os
+import sys
 
-print("Welcome to the terminal calculator.")
-print("If you would like to exit at any time please type 'quit'.")
-print()
+# Flag for while loop
+flag = True
+
+while flag == True:
+    print("Welcome to the terminal calculator!")
+    print("If you would like to exit at any time please type 'quit'.")
+    print()
+
 # Accept input for the first number
-first_number = int(input("Please input the first number for your equation: "))
-print()
-
-# Accept input for the second number
-second_number = int(input("Please input the second number for your equation: "))
-print()
+    first_number = input("Please input the first number for your equation: ")
+    if first_number == 'quit':
+        print()
+        print("Now exiting program.")
+        sys.exit()
+    print()
 
 # Accept input for +-/* and **
-arithmetic_symbol = input("Please input '+' '-' '/' '*' '**' to begin the equation: ")
-print()
+    arithmetic_symbol = input("Please input '+' '-' '/' '*' '**' to begin the equation: ")
+    if arithmetic_symbol == 'quit':
+        print()
+        print("Now exiting program.")
+        sys.exit()
+    print()
 
-#TODO: Print the equation to solve and then print the answer
-print(f"The equation to solve is {first_number} {arithmetic_symbol} {second_number}:")
+# Accept input for the second number
+    second_number = input("Please input the second number for your equation: ")
+    if second_number == 'quit':
+        print()
+        print("Now exiting program.")
+        sys.exit()
+    print()
 
-if arithmetic_symbol == '+':
-    print(first_number + second_number)
-elif arithmetic_symbol == '-':
-    print(first_number - second_number)
-elif arithmetic_symbol == '/':
-    print(first_number / second_number)
-elif arithmetic_symbol == '*':
-    print(first_number * second_number)
-elif arithmetic_symbol == '**':
-    print(first_number ** second_number)
 
-#TODO: Wrap everything in a while loop with ability to do a new equation or exit loop
+# Print the equation to solve and then print the answer
+    print(f"The equation to solve is {first_number} {arithmetic_symbol} {second_number}:")
 
-#TODO: Clear screen after starting new equation
+    if arithmetic_symbol == '+':
+        print(int(first_number) + int(second_number))
+    elif arithmetic_symbol == '-':
+        print(int(first_number) - int(second_number))
+    elif arithmetic_symbol == '/':
+        print(int(first_number) / int(second_number))
+    elif arithmetic_symbol == '*':
+        print(int(first_number) * int(second_number))
+    elif arithmetic_symbol == '**':
+        print(int(first_number) ** int(second_number))
+
+    print()
+    restart_program = input("Would you like to do another equation? 'Y' for yes, 'N' for no: ")
+
+    if restart_program == 'Y':
+        os.system('cls' if os.name == 'nt' else 'clear')
+        continue
+    elif restart_program == 'N':
+        print()
+        print("Now exiting program.")
+        sys.exit()
